@@ -25,7 +25,7 @@ DESCRIPTION
      -d dumpdir
                 The path to the dump directory (default: DUMP).  Game content
                 is represented as a hierarchy of multiple files and
-                subdirectories.  If it doesn't exist, the directory will be
+                subdirectories.  If the directory doesn't exist, it will be
                 created.
 
      -g gameid  The ID of the game variant to pack or unpack, as given by -L.
@@ -40,7 +40,7 @@ DESCRIPTION
                 A tag is the internal name of a SCUMM block type.  Tag names
                 went from 2 to 4 letters starting with SCUMM v5.
 
-                Common tags name include:
+                Common tag names include:
 
                       CHAR      Charset (or font).
 
@@ -61,7 +61,7 @@ DESCRIPTION
 
      -v         Verbose mode.
 
-     -V         Same as -v, but list block names as they're being treated.
+     -V         Same as -v, but list block names as they're being processed.
 
 EXAMPLES
      Dump all the blocks from Monkey Island 2 to the DUMP_MI2 directory:
@@ -88,4 +88,4 @@ CAVEATS
 
      SCUMM v0, SCUMM v8 and Humongous games are not supported.
 
-ScummTR                        November 12, 2022                       ScummTR
+ScummTR                        December 17, 2026                       ScummTR

@@ -19,7 +19,7 @@
 .\" LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 .\" OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 .\" THE SOFTWARE.
-.Dd $Mdocdate: November 12 2022 $
+.Dd $Mdocdate: December 17 2026 $
 .Dt SCUMMRP 1
 .Os
 .Sh NAME
@@ -65,7 +65,7 @@ The other options are as follows:
 The path to the dump directory (default:
 .Pa DUMP ) .
 Game content is represented as a hierarchy of multiple files and subdirectories.
-If it doesn't exist, the directory will be created.
+If the directory doesn't exist, it will be created.
 .It Fl g Ar gameid
 The ID of the game variant to pack or unpack, as given by
 .Fl L .
@@ -81,7 +81,7 @@ Only export/import game blocks matching the specified
 A tag is the internal name of a SCUMM block type.
 Tag names went from 2 to 4 letters starting with SCUMM v5.
 .Pp
-Common tags name include:
+Common tag names include:
 .Bl -tag -width "SC,_SCRP" -offset indent
 .It Ic CHAR
 Charset (or font).
@@ -105,7 +105,7 @@ Verbose mode.
 .It Fl V
 Same as
 .Fl v ,
-but list block names as they're being treated.
+but list block names as they're being processed.
 .El
 .Sh EXAMPLES
 Dump all the blocks from Monkey Island 2 to the

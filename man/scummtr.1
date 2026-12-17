@@ -19,7 +19,7 @@
 .\" LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 .\" OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 .\" THE SOFTWARE.
-.Dd $Mdocdate: April 18 2025 $
+.Dd $Mdocdate: December 17 2026 $
 .Dt SCUMMTR 1
 .Os
 .Sh NAME
@@ -73,7 +73,7 @@ padding characters must be added to prevent game errors when the resource
 is renamed (this is especially true with the original interpreters).
 The
 .Fl a
-option does this action automatically.
+option does this automatically.
 .Pp
 Valid resource types for the
 .Fl a
@@ -97,10 +97,11 @@ Using
 .Fl A Ar aov
 by default is recommended.
 .It Fl b
-Translation file will be handled in binary mode, instead of text.
+The translation file will be handled in binary mode
+(and not in text mode).
 .Pp
 Note that this makes most other options inoperative.
-This flag may not correctly work with all games.
+This flag may not work correctly with all games.
 .It Fl c
 Ease the use of some Western European characters, by interpreting
 the text in the Windows-1252 encoding.
@@ -227,18 +228,18 @@ tool was written between 2003 and 2005
 by Thomas Combeleran for the ATP team,
 and was open-sourced in 2020 under the MIT license.
 .Sh CAVEATS
-Your text editor must not remove trailing spaces or empty lines,
-otherwise you will have import errors.
+Your text editor must not remove trailing spaces or empty lines;
+otherwise, you will have import errors.
 .Pp
 Since each game and each variant of each game had its own list of
 accepted characters (usually a subset of an MS-DOS code page),
-it is not possible to know if a character is available without
+it is not possible to know whether a character is available without
 testing it in the game.
-See also
+The
 .Xr scummfont 1
-in order to visualize or modify the included font tables.
+tool can be used to visualize or modify the game font tables.
 .Pp
-Unicode files are not supported, and non-Latin-script alphabets
+Unicode files are not supported, and non-Latin scripts
 need extra work for convenient use.
 .Pp
 On case-sensitive file systems, game data files must currently

@@ -40,7 +40,7 @@ HISTORY
      for the ATP team, and was open-sourced in 2020 under the MIT license.
 
 CAVEATS
-     Only simple, uncompressed 8-bit per pixel BMPv3 bitmap files (also known
+     Only simple, uncompressed 8-bit-per-pixel BMPv3 bitmap files (also known
      as Windows 3.x bitmap files) preserving the original 256-color ScummFont
      palette are supported.
 
@@ -53,4 +53,4 @@ CAVEATS
      files while preserving their original settings.  Old versions of
      Microsoft Paint may also work.
 
-ScummTR                        November 12, 2022                       ScummTR
+ScummTR                        December 17, 2026                       ScummTR

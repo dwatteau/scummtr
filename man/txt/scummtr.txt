@@ -29,7 +29,7 @@ DESCRIPTION
                  longer name later in the game.  In such cases, `@' padding
                  characters must be added to prevent game errors when the
                  resource is renamed (this is especially true with the
-                 original interpreters).  The -a option does this action
+                 original interpreters).  The -a option does this
                  automatically.
 
                  Valid resource types for the -a option are:
@@ -47,11 +47,11 @@ DESCRIPTION
 
                  Using -A aov by default is recommended.
 
-     -b          Translation file will be handled in binary mode, instead of
-                 text.
+     -b          The translation file will be handled in binary mode (and not
+                 in text mode).
 
                  Note that this makes most other options inoperative.  This
-                 flag may not correctly work with all games.
+                 flag may not work correctly with all games.
 
      -c          Ease the use of some Western European characters, by
                  interpreting the text in the Windows-1252 encoding.  If
@@ -154,19 +154,19 @@ HISTORY
      for the ATP team, and was open-sourced in 2020 under the MIT license.
 
 CAVEATS
-     Your text editor must not remove trailing spaces or empty lines,
-     otherwise you will have import errors.
+     Your text editor must not remove trailing spaces or empty lines;
+     otherwise, you will have import errors.
 
      Since each game and each variant of each game had its own list of
      accepted characters (usually a subset of an MS-DOS code page), it is not
-     possible to know if a character is available without testing it in the
-     game.  See also scummfont(1) in order to visualize or modify the included
-     font tables.
+     possible to know whether a character is available without testing it in
+     the game.  The scummfont(1) tool can be used to visualize or modify the
+     game font tables.
 
-     Unicode files are not supported, and non-Latin-script alphabets need
-     extra work for convenient use.
+     Unicode files are not supported, and non-Latin scripts need extra work
+     for convenient use.
 
      On case-sensitive file systems, game data files must currently follow the
      DOS convention of being all-uppercase to be properly detected.
 
-ScummTR                         April 18, 2025                         ScummTR
+ScummTR                        December 17, 2026                       ScummTR

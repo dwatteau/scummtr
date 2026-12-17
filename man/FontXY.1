@@ -19,7 +19,7 @@
 .\" LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 .\" OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 .\" THE SOFTWARE.
-.Dd $Mdocdate: November 12 2022 $
+.Dd $Mdocdate: December 17 2026 $
 .Dt FONTXY 1
 .Os
 .Sh NAME
@@ -40,7 +40,7 @@ SCUMM character file.
 The mode of operation is chosen with one of the following options:
 .Bl -tag -width Ds
 .It Cm i
-Import glyph dimensions from a
+Import glyph dimensions from an
 .Pa XY.txt
 file into the specified
 .Ar CHARFILE
@@ -48,7 +48,7 @@ block.
 .It Cm o
 Export glyph dimensions from the specified
 .Ar CHARFILE
-block into a
+block into an
 .Pa XY.txt
 file.
 .El
@@ -61,7 +61,7 @@ SCUMM block, as extracted by
 .Pp
 Glyph dimensions are represented as a series of
 .Ql X;Y
-coordinates, relative to zero, each glyph being separated by a new line.
+coordinates, relative to zero, with one glyph per line.
 Empty glyphs are represented as empty lines.
 .Sh SEE ALSO
 .Xr scummfont 1
@@ -74,5 +74,6 @@ and was open-sourced in 2020 under the MIT license.
 Only newline characters native to the current platform are accepted
 (CRLF on Windows and LF on most other systems).
 .Pp
+The
 .Pa XY.txt
 pathname is hardcoded.

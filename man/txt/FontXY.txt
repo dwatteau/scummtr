@@ -12,17 +12,17 @@ DESCRIPTION
      character) inside a SCUMM character file.  The mode of operation is
      chosen with one of the following options:
 
-     i       Import glyph dimensions from a XY.txt file into the specified
+     i       Import glyph dimensions from an XY.txt file into the specified
              CHARFILE block.
 
-     o       Export glyph dimensions from the specified CHARFILE block into a
+     o       Export glyph dimensions from the specified CHARFILE block into an
              XY.txt file.
 
      CHARFILE must be a "CHAR_*" SCUMM block, as extracted by scummrp(1).
 
      Glyph dimensions are represented as a series of `X;Y' coordinates,
-     relative to zero, each glyph being separated by a new line.  Empty glyphs
-     are represented as empty lines.
+     relative to zero, with one glyph per line.  Empty glyphs are represented
+     as empty lines.
 
 SEE ALSO
      scummfont(1)
@@ -35,6 +35,6 @@ CAVEATS
      Only newline characters native to the current platform are accepted (CRLF
      on Windows and LF on most other systems).
 
-     XY.txt pathname is hardcoded.
+     The XY.txt pathname is hardcoded.
 
-ScummTR                        November 12, 2022                       ScummTR
+ScummTR                        December 17, 2026                       ScummTR
