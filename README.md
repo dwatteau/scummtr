@@ -18,7 +18,7 @@ Note that you need to know how to use [a command-line interface](https://en.wiki
 ## How to use
 
 > [!IMPORTANT]
-> 👉 Please [**read the FAQ first**](FAQ.md). It has answers to many questions and situations that almost every ScummTR user _has_ at some point.
+> 👉 Please [**read the FAQ first**](FAQ.md). It has answers to many questions and situations that almost every ScummTR user encounters at some point.
 >
 > Some [manual pages](man/txt/) are also available.
 
@@ -26,7 +26,7 @@ If you have any problem, suggestion or question, feel free to [open a discussion
 
 ## Compiling
 
-If you'd like to compile ScummTR yourself, you will need [CMake](https://cmake.org) and a C++98 compatible compiler. It should build on Windows and most POSIX (macOS, Linux, and so on) systems.
+If you'd like to compile ScummTR yourself, you will need [CMake](https://cmake.org) and a C++98-compatible compiler. It should build on Windows and most POSIX (macOS, Linux, and so on) systems.
 
 ```sh
 mkdir build
@@ -41,11 +41,11 @@ See also [how the official releases are made](releases/README.md).
 
 The current purpose of this repository is to host the original sources of the ScummTR tools, and provide a simple way of using them on most platforms.
 
-My C++ skills are very modest, and the tools are mostly “done”, so for the moment no big evolution is planned, except for small bug fixes.
+My C++ skills are very modest, and the tools are mostly “done”, so for the moment no major changes are planned, except for small bug fixes.
 
 However, it is known that the tools currently don't support some game variants, such as Maniac Mansion NES, or Loom TurboGrafx-16. They may become compatible in a future release.
 
-Bug reports, questions and contributions are, of course, very welcome. I suggest having a look at [NUTCracker](https://github.com/BLooperZ/nutcracker), too; it has a much more modern architecture and is more maintained than ScummTR.
+Bug reports, questions and contributions are, of course, very welcome. I suggest having a look at [NUTCracker](https://github.com/BLooperZ/nutcracker), too; it has a much more modern architecture and is more actively maintained than ScummTR.
 
 ## Alternatives and complementary tools
 
@@ -53,18 +53,18 @@ Bug reports, questions and contributions are, of course, very welcome. I suggest
 
 [ScummSpeaks](http://www.jestarjokin.net/apps/scummspeaks/) uses ScummTR in order “to assist in adding or replacing speech” to the later SCUMM games. See also [ScummPacker](http://www.jestarjokin.net/apps/scummpacker/), [Scummbler](http://www.jestarjokin.net/apps/scummbler/) and [ScummImg](http://www.jestarjokin.net/apps/scummimg/) from the same author.
 
-[Quickandeasysoftware](https://quickandeasysoftware.net/software) has also been providing extremely nice tools, for years.
+[Quickandeasysoftware](https://quickandeasysoftware.net/software) has also been providing extremely nice tools for years.
 
 ## License
 
-This project has been [licensed under the MIT License](COPYING) in 2020 by its original author, Thomas Combeleran.
+This project was [licensed under the MIT License](COPYING) in 2020 by its original author, Thomas Combeleran.
 
 ## Disclaimer
 
-This project is not affiliated in any way with LucasArts Entertainment Company, LucasFilm Ltd, or Humongous Entertainment.
+This project is not affiliated in any way with LucasArts Entertainment Company, Lucasfilm Ltd., or Humongous Entertainment.
 
-This project is made out of love and respect for the old LucasArts adventure games. LucasArts and Humongous Entertainment games can be bought on wonderful places such as [GOG](https://www.gog.com/games?genres=adventure&developers=lucasfilm&order=asc:releaseDate).
+This project is made out of love and respect for the old LucasArts adventure games. LucasArts and Humongous Entertainment games can be bought from wonderful places such as [GOG](https://www.gog.com/games?genres=adventure&developers=lucasfilm&order=asc:releaseDate).
 
 This project doesn't contain and doesn't distribute any kind of game data. This project asks all of its users to respect the games, Intellectual Property and Copyright laws.
 
-The purpose of this project is just to help fans make their own fan translations of the games. Fan translations **MUST NOT** be distributed as a whole game, or with official game data. Fan translations can only be shared through scripts, instructions or patches, and must respect Copyright laws.
+The purpose of this project is just to help fans make their own translations of the games. Fan translations **MUST NOT** be distributed as a whole game, or with official game data. Fan translations can only be shared through scripts, instructions or patches, and must respect Copyright laws.

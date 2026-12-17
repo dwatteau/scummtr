@@ -30,11 +30,11 @@ If you don't understand this, sorry! ScummTR doesn't provide an easier way to us
 
 ### macOS blocks the program, saying that it can't be verified and may be malware!
 
-This a security measure of later macOS versions, because the ScummTR binaries are not signed.
+This is a security measure of later macOS versions, because the ScummTR binaries are not signed.
 
 There are two ways to work around this.
 
-1. From the Finder, double-click on the binary you want to use (e.g. `scummfont`), let macOS emit its warning, and then click on Cancel. Now, start the app again, but with a right-click (or `Command` + click), and choose the Open option. The warning prompt will appear again, but this time it will have a new Open button, that you should click on. Repeat this for all the ScummTR binaries you want to use.
+1. From the Finder, double-click on the binary you want to use (e.g. `scummfont`), let macOS emit its warning, and then click on Cancel. Now, start the app again, but with a right-click (or `Command` + click), and choose the Open option. The warning prompt will appear again, but this time it will have a new Open button that you should click on. Repeat this for all the ScummTR binaries you want to use.
 2. If you're familiar with the macOS Terminal, run the following command: `xattr -d com.apple.quarantine /path/to/the/scummtr-binary` on each ScummTR binary. You should now be able to start it.
 
 More information: <https://support.apple.com/en-us/HT202491>.
@@ -46,7 +46,7 @@ You may have downloaded an incorrect version for your macOS system.
 Two macOS archives are usually provided (except for the earliest ScummTR releases):
 
 * `scummtr-X.X.X-macos.zip`: this is for macOS 10.9 (Mavericks) and newer. The binaries are compatible with Intel 64-bit CPUs and Apple silicon.
-* `scummtr-X.X.X-oldmacos.zip`: this is intended for macOS 10.4 (Tiger) until macOS 10.8 (Mountain Lion), although it may also work until Mojave. The binaries are compatible with Intel 32-bit CPUs and PowerPC CPUs. This version has **no 64-bit binaries**.
+* `scummtr-X.X.X-oldmacos.zip`: this is intended for macOS 10.4 (Tiger) to macOS 10.8 (Mountain Lion), although it may also work up to Mojave. The binaries are compatible with Intel 32-bit CPUs and PowerPC CPUs. This version has **no 64-bit binaries**.
 
 Try using the binaries from the other archive if you have any problem.
 
@@ -65,7 +65,7 @@ You need a [DOS Protected Mode Interface](https://en.wikipedia.org/wiki/DOS_Prot
 * `scummtr`: imports/exports text for SCUMM engine games
     * It's mainly meant for fan translations. Or re-translations. Or typo fixes. Or finding some unknown jokes in the games.
 * `scummrp`: packs/unpacks SCUMM game data blocks.
-    * This lets you dump the *raw* contents of the games. But they're very raw, you'll still need some other tools to decode or transform them (such as [`descumm`](https://wiki.scummvm.org/index.php?title=ScummVM_Tools#descumm)). It's only meant for advanced SCUMM users.
+    * This lets you dump the *raw* contents of the games. But they're very raw, so you'll still need some other tools to decode or transform them (such as [`descumm`](https://wiki.scummvm.org/index.php?title=ScummVM_Tools#descumm)). It's only meant for advanced SCUMM users.
 * `scummfont`: extracts original SCUMM fonts, and lets you transform them through `.bmp` files.
 * `FontXY`: lets you adjust the dimensions of the various *glyphs* inside a SCUMM font, such as the width of a space character in pixels. Almost a typographer's tool!
 
@@ -81,17 +81,17 @@ Please read the [manual pages](man/txt/) for this.
 
 All released Lucasfilm Games (a.k.a. LucasArts) games from *Maniac Mansion* (1987) to *The Dig* (1995) should work. The `scummtr -L` command should give you the complete list.
 
-The main support is for the PC/DOS/Windows variants, though. Some Macintosh/Amiga/Atari/FM-Towns variants may also work, too, but there are much less guarantees for them. Some demo versions may or may not work.
+The main support is for the PC/DOS/Windows variants, though. Some Macintosh/Amiga/Atari/FM-Towns variants may also work, but there are far fewer guarantees for them. Some demo versions may or may not work.
 
-> **Note:** the NES variant of *Maniac Mansion* and the Turbografx/PC Engine variant of *Loom* are known **not** to work, at the moment. The *Passport to Adventure* demo is also mostly unsupported.
+> **Note:** the NES variant of *Maniac Mansion* and the TurboGrafx-16/PC Engine variant of *Loom* are known **not** to work, at the moment. The *Passport to Adventure* demo is also mostly unsupported.
 
-Humongous Entertainment games are not supported (see below). *The Curse of Monkey Island* is not supported (but it looks like [NUTcracker](https://github.com/BLooperZ/nutcracker) has support for it). *Grim Fandango* and *Escape from Monkey Island* are not SCUMM games, and thus they're not supported.
+Humongous Entertainment games are not supported (see below). *The Curse of Monkey Island* is not supported (but it looks like [NUTCracker](https://github.com/BLooperZ/nutcracker) has support for it). *Grim Fandango* and *Escape from Monkey Island* are not SCUMM games, and thus they're not supported.
 
 ### Are Humongous Entertainment games supported? (Putt-Put, Freddi Fish, Pajama Sam…)
 
 No. I'm personally not interested in implementing support for them, but contributions are welcome, of course.
 
-I suggest that you look at the [NUTcracker](https://github.com/BLooperZ/nutcracker) project, instead, since there's active work for HE games.
+I suggest that you look at the [NUTCracker](https://github.com/BLooperZ/nutcracker) project instead, since there's active work for HE games.
 
 ### Are the remastered editions of the games supported?
 
@@ -116,13 +116,13 @@ There is currently no support for reimporting the resources back into the origin
 
 Some of them may work, but you may need to rename some files.
 
-For example, the current detection code for Indy4 expects `ATLANTIS.000` files, but the demo files may be named `indydemo.000`, instead. So, in this case, `indydemo.000` needs to be temporarily renamed to `ATLANTIS.000` and `indydemo.001` needs to be temporarily renamed to `ATLANTIS.001`, so that the ScummTR/ScummRP tools can read them.
+For example, the current detection code for Indy4 expects `ATLANTIS.000` files, but the demo files may be named `indydemo.000` instead. So, in this case, `indydemo.000` needs to be temporarily renamed to `ATLANTIS.000` and `indydemo.001` needs to be temporarily renamed to `ATLANTIS.001`, so that the ScummTR/ScummRP tools can read them.
 
 ### How do I report a problem with ScummTR, ScummRP, ScummFont or FontXY?
 
 First:
 
-1. Download and make sure that your problem hasn't been solved in [the latest release](https://github.com/dwatteau/scummtr/releases) of the ScummTR tools.
+1. Make sure that your problem hasn't already been solved in [the latest release](https://github.com/dwatteau/scummtr/releases) of the ScummTR tools.
 2. Read [this FAQ](FAQ.md) again, in case something could help you there.
 3. Explore the [list of current known issues](https://github.com/dwatteau/scummtr/issues) in case someone already reported this problem.
 
@@ -138,11 +138,11 @@ No, but I also make some contributions to ScummVM, from time to time.
 
 No.
 
-This tool is not affiliated in any way with LucasArts Entertainment Company, or LucasFilm Ltd.
+This tool is not affiliated in any way with LucasArts Entertainment Company, or Lucasfilm Ltd.
 
 ### Are some alternative tools available?
 
-Yes, see the [Alternatives section](README.md#alternatives) of the main README file.
+Yes, see the [Alternatives section](README.md#alternatives-and-complementary-tools) of the main README file.
 
 ## Troubleshooting
 
@@ -156,19 +156,19 @@ Any question, issue, bug report or e-mail about an illegally obtained SCUMM game
 
 That's a very common problem when starting your own translation of a SCUMM game: you can only use the characters which were drawn in the SCUMM resource files (see `scummfont`).
 
-Basically, if you work from an English version of the game, the internal fonts will just have the Latin alphabet and a few extra characters (most of the time). If you need more letters from the usual Western-European alphabet, then it's maybe advisable to use the official font resource from a French or German release of the game, for example.
+Basically, if you work from an English version of the game, the internal fonts will just have the Latin alphabet and a few extra characters (most of the time). If you need more letters from the usual Western-European alphabet, then it may be advisable to use the official font resource from a French or German release of the game, for example.
 
-As as I as know, LucasArts never made an official release for North-Germanic, Central-European or Eastern-European languages, so you'll have to draw your own characters in that case.
+As far as I know, LucasArts never made an official release for North-Germanic, Central-European or Eastern-European languages, so you'll have to draw your own characters in that case.
 
 The basic idea is to look for the most common [DOS code page](https://en.wikipedia.org/wiki/Code_page#DOS_code_pages) for your language, and draw each character that you need in that order.
 
-If your language isn't built around the Latin alphabet at all, this is getting harder, but not impossible. Some communities of SCUMM translators are known to exist for Cyrillic script languages, Hebrew, as well as CJK languages. They may probably help you on their dedicated forums.
+If your language isn't built around the Latin alphabet at all, this gets harder, but not impossible. Some communities of SCUMM translators are known to exist for Cyrillic-script languages, Hebrew and CJK languages. They may be able to help you on their dedicated forums.
 
-> Note that, the SCUMM games mostly coming from the MS-DOS area, they have almost no support for Unicode, and thus the ScummTR tools also have this limitation, at the moment.
+> Note that, since the SCUMM games mostly come from the MS-DOS era, they have almost no support for Unicode, and thus the ScummTR tools also have this limitation, at the moment.
 
 ### Where are the fonts stored?
 
-* Usually in the `901.LFL`, `902.LFL`, `903.LFL`, `904.LFL` files if your game have them:
+* Usually in the `901.LFL`, `902.LFL`, `903.LFL`, `904.LFL` files if your game has them:
     * `scummfont o 904.LFL 904.bmp`
 * Otherwise, if you have `98.LFL`, `99.LFL` files, it's often there:
     * `scummfont o 98.LFL 98.bmp`
@@ -176,7 +176,7 @@ If your language isn't built around the Latin alphabet at all, this is getting h
     * `scummrp -g monkey2 -t CHAR -od fonts`
     * `scummfont o fonts/CHAR_0004 CHAR_0004.bmp`
 
-[NUTcracker](https://github.com/BLooperZ/nutcracker#fonts) also works for V5-V7 games and is probably a better option.
+[NUTCracker](https://github.com/BLooperZ/nutcracker#fonts) also works for V5-V7 games and is probably a better option.
 
 ### Some really weird characters appear in my translation file for Maniac Mansion or Zak McKracken
 
@@ -193,7 +193,7 @@ If you target some other language, then you'll need to work from one of these ve
 
 ### When a sentence is too long, the game doesn't display it properly
 
-Maniac Mansion, Zak and Indy3 force you to handle the newline placement by yourself, otherwise the text will just be truncated.
+Maniac Mansion, Zak and Indy3 force you to handle the newline placement by yourself; otherwise, the text will just be truncated.
 
 For example, in Zak:
 
@@ -223,7 +223,7 @@ The main possible sequences for this are:
 
 ### What does the `^` symbol mean?
 
-It's a shortcurt for a nicer-looking ellipsis sign: `…`.
+It's a shortcut for a nicer-looking ellipsis sign: `…`.
 
 ### What do the `@` symbols mean?
 
@@ -243,7 +243,7 @@ and later on, Sushi can get in a bowl, so you also have:
 Sushi in a bowl
 ```
 
-The problem is that the game needs to *reserve* some enough memory to hold all the possible future names of Sushi.
+The problem is that the game needs to *reserve* enough memory to hold all the possible future names of Sushi.
 
 ```
 Sushi           # <== 5 characters
@@ -261,7 +261,7 @@ Sushi in a bowl # <== 15 characters
 
 This is what the `@` characters are about.
 
-If in doubt, you can always add more `@` characters that necessary, as long as the object/actor/verb has the same final length everywhere.
+If in doubt, you can always add more `@` characters than necessary, as long as the object/actor/verb has the same final length everywhere.
 
 So, in theory, you need to keep track of all the possible object/actor/verb renames that could happen during the game. That's quite tedious, but very fortunately, `scummtr` offers a `-A ao` option that automates this. Search for `-A ao` below for more information.
 
@@ -271,9 +271,9 @@ So, in theory, you need to keep track of all the possible object/actor/verb rena
 
 This probably means that:
 
-* you've maybe deleted an original sentence from your translation, intentionally or by mistake. You can't use `scummtr` to add or remove some lines from the games. You can just *change* the content of the lines of the game.
-   * Your translation file need to have the same number of lines as your source. Restore the missing (or extra) lines from a backup.
-* your text editor is maybe doing some things behind your back (such as removing some [whitespace characters](https://en.wikipedia.org/wiki/Whitespace_character)), but `scummtr` expects your text editor to “respect” its original format.
+* you may have deleted an original sentence from your translation, intentionally or by mistake. You can't use `scummtr` to add or remove some lines from the games. You can just *change* the content of the lines of the game.
+   * Your translation file needs to have the same number of lines as your source. Restore the missing (or extra) lines from a backup.
+* your text editor may be doing some things behind your back (such as removing some [whitespace characters](https://en.wikipedia.org/wiki/Whitespace_character)), but `scummtr` expects your text editor to “respect” its original format.
    * Use a text editor which is known not to break the content of the files, such as Microsoft Notepad, Notepad++, Gedit, CotEditor, vim…
 
 <!--
@@ -304,7 +304,7 @@ For example, with the Japanese FM-TOWNS version of Indy4, use this command:
 scummtr -g atlantis -rw -of atlantis-japanese.txt
 ```
 
-The resulting `atlantis-japanese.txt` file will then use the original encoding of the game, which is, in this case, [Shift JIS](https://en.wikipedia.org/wiki/Shift_JIS). Because of this, your text editor will needs proper support for this encoding.
+The resulting `atlantis-japanese.txt` file will then use the original encoding of the game, which is, in this case, [Shift JIS](https://en.wikipedia.org/wiki/Shift_JIS). Because of this, your text editor will need proper support for this encoding.
 
 > **Note:** the Shift JIS encoding replaces backslash characters (`\`) with yen signs (`¥`), so all SCUMM escape sequences will appear with a yen sign, instead. This is an inherent behavior of this encoding, and can't really be worked around.
 
@@ -314,7 +314,7 @@ At the moment, you just can't. Most SCUMM games predate common Unicode usage, an
 
 Moreover, a glyph will only appear in a SCUMM game if it's part of the included SCUMM fonts.
 
-### My savegames crash, when I translate my game scene by scene
+### My savegames crash when I translate my game scene by scene
 
 Yes, the SCUMM savegames embed the names of the various objects/verbs/actors that you've encountered, so if you've translated/renamed them after they appeared in a savegame, then the game will get lost and crash when you load it back. You need to start the game from scratch, over and over, while translating it.
 
@@ -328,9 +328,9 @@ The “V1” version of the game appears to be OK, though.
 
 ### I see `Bad data was found and ignored` messages, is anything wrong?
 
-This may happen with some games, because of original error in the official game resources, or because of a bug on our side.
+This may happen with some games, because of an original error in the official game resources, or because of a bug on our side.
 
-For example, the FM-TOWNS of Zak McKracken (as sold by GOG) will output this warning:
+For example, the FM-TOWNS version of Zak McKracken (as sold by GOG) will output this warning:
 
 ```
 WARNING: Bad data was found and ignored at 0x6 in 47.LFL
@@ -338,7 +338,7 @@ WARNING: Bad data was found and ignored at 0x6 in 47.LFL
 
 As long as it's printed as a `WARNING` (and not as an `ERROR`), and as long as the game appears to play fine even after modifying it, then you can probably ignore this.
 
-However, this kind of warnings can also hint at a possible game corruption, or a bug. Please [open an issue](https://github.com/dwatteau/scummtr/issues) if you're stuck.
+However, this kind of warning can also hint at a possible game corruption, or a bug. Please [open an issue](https://github.com/dwatteau/scummtr/issues) if you're stuck.
 
 ### When I extract the text from The Dig, I get English text although my game is not in English
 
@@ -348,7 +348,7 @@ Thus, for now, it is recommended to work from a real original English version of
 
 ### My game works fine in ScummVM, but crashes in an original interpreter (such as DOSBox)
 
-First, make sure that the game wasn't already crashing before you modified it (you're maybe missing some files that ScummVM didn't require but that DOSBox needs).
+First, make sure that the game wasn't already crashing before you modified it (you may be missing some files that ScummVM didn't require but that DOSBox needs).
 
 If your error really only appears with your translation, did the game give an error message similar to `new name of object 127 too long`?
 
@@ -359,7 +359,7 @@ scummtr -g monkey2 -cw -A ao -of translation-with-added-padding.txt
 scummtr -g monkey2 -cw -A ao -if translation-with-added-padding.txt
 ```
 
-If if still crashes, then maybe something corrupted the game somehow (such as some invalid characters or an invalid font). Please note any error message, [open an issue](https://github.com/dwatteau/scummtr/issues) and give as much context as you can. Thanks.
+If it still crashes, then maybe something corrupted the game somehow (such as some invalid characters or an invalid font). Please note any error message, [open an issue](https://github.com/dwatteau/scummtr/issues) and give as much context as you can. Thanks.
 
 ### I'm on Linux, I do have the various `000.lfl` files, but `scummtr`/`scummrp` won't see them
 
@@ -393,7 +393,7 @@ Sorry! But this is free software, [*without warranty of any kind*](COPYING). Ple
 Make sure that you have:
 
 * a Windows, Mac or [POSIX](https://en.wikipedia.org/wiki/POSIX#POSIX-oriented_operating_systems) system
-* a C++ compiler (such as g++, clang++, or [Mingw-w64](https://www.mingw-w64.org) or MSVC 2015 or later for Windows)
+* a C++ compiler (such as g++, clang++, or [MinGW-w64](https://www.mingw-w64.org) or MSVC 2015 or later on Windows)
     * (ScummTR only needs C++98, so that should be pretty portable, even for older systems.)
 * [CMake](https://cmake.org) (3.3 or newer).
 

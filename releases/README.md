@@ -2,7 +2,7 @@
 
 Here are some reproducible and portable-enough environments to build ScummTR releases.
 
-This lets you do local release builds, with no dependency on Github Actions (which is currently just used for quick building tests).
+This lets you do local release builds, with no dependency on GitHub Actions (which is currently just used for quick build tests).
 
 ## Supported environments
 
@@ -12,7 +12,7 @@ This lets you do local release builds, with no dependency on Github Actions (whi
 
 Out of simplicity for users, no 64-bit binaries are built, since the benefit would be low, and Win32 binaries are more portable, especially since Windows is really good at backward compatibility.
 
-Although the ScummTR tools can be built with a modern version of Microsoft Visual C++ (MSVC), we use an older release of [Mingw-W64](http://mingw-w64.org) for the official releases, in order to make sure Windows XP support remains OK. For the same reason, we don't enable too “modern” compiler settings on this environment.
+Although the ScummTR tools can be built with a modern version of Microsoft Visual C++ (MSVC), we use an older release of [MinGW-w64](http://mingw-w64.org) for the official releases, in order to make sure Windows XP support remains OK. For the same reason, we don't enable too “modern” compiler settings on this environment.
 
 Live debug is not expected to happen with Windows release builds, so the binaries are built in `Release` mode.
 
@@ -34,7 +34,7 @@ Since Linux is a good environment for live debugging, some hardening features ar
 
 ### macOS
 
-Portable macOS build environements are harder to provide, so you need a local macOS setup.
+Portable macOS build environments are harder to provide, so you need a local macOS setup.
 
 macOS 10.9+ builds for x86\_64 and arm64 require `cmake` (for example with [MacPorts](https://www.macports.org/install.php) or [Homebrew](https://brew.sh)), macOS 10.15.4+ and Xcode 12.2+.
 
@@ -57,7 +57,7 @@ rm -rf build && mkdir build && cd build
 make
 ```
 
-### Other environements
+### Other environments
 
 On other environments, you are currently expected to try building ScummTR by yourself. For speed reasons, GCC is currently recommended over Clang or MSVC ([issue #4](https://github.com/dwatteau/scummtr/issues/4)).
 
