@@ -77,7 +77,7 @@ if(ENABLE_LTO)
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
         message(FATAL_ERROR "LTO support with CMAKE_BUILD_TYPE set to \"Debug\" makes no sense: disable it, or use RelWithDebInfo")
     elseif(NOT CMAKE_BUILD_TYPE STREQUAL "Release")
-        message(WARNING "LTO support was asked, but using without CMAKE_BUILD_TYPE set to \"Release\" is not optimal")
+        message(WARNING "LTO support was requested, but CMAKE_BUILD_TYPE isn't set to \"Release\" (not optimal)")
     endif()
 
     if(CMAKE_VERSION VERSION_LESS 3.9)
@@ -121,13 +121,13 @@ if(MSVC)
 
     # Quoting MSVC docs: without this, "thrown exceptions can result in undestroyed
     # objects and resource leaks".  CMake will often set it by default, but not in all
-    # configurations (e.g. clang-cl), and they may change this at some point (see:
+    # configurations (e.g. clang-cl), and it may change at some point (see:
     # <https://gitlab.kitware.com/cmake/cmake/-/work_items/20610>)
     add_compile_options(/EHsc)
 
     # MSVC 2019 16.0+:
     if(MSVC_VERSION GREATER 1919)
-        # Print better diagnosis, like modern GCC/Clang do (XXX: it may have been added
+        # Print better diagnostics, like modern GCC/Clang do (XXX: it may have been added
         # in some MSVC 2017 update, but good luck finding which one)
        add_compile_options(/diagnostics:caret)
     endif()
@@ -210,14 +210,14 @@ else()
         add_definitions(-D_CRT_SECURE_NO_WARNINGS -DWIN32_LEAN_AND_MEAN)
     endif()
 
-    # GCC 2.95 compatible warnings we always want
+    # GCC 2.95-compatible warnings we always want
     add_compile_options(-Wall -pedantic -Wpointer-arith -Wcast-qual -Wcast-align -Wundef -Wmultichar -Wwrite-strings -Wredundant-decls -Wunused -Wsign-compare -Wformat)
-    # GCC 2.95 compatible warnings we don't want, for very good reasons
+    # GCC 2.95-compatible warnings we don't want, for very good reasons
     add_compile_options(-Wno-unknown-pragmas)
-    # GCC 2.95 compatible warnings we don't want to fix... yet
+    # GCC 2.95-compatible warnings we don't want to fix... yet
     add_compile_options(-Wno-conversion -Wno-overloaded-virtual -Wno-old-style-cast)
-    # GCC 2.95 compatible warnings we don't want to fix but REALLY SHOULD
-    # TODO: it looks like this one now doesn't find anything anymore?
+    # GCC 2.95-compatible warnings we don't want to fix but REALLY SHOULD
+    # TODO: it looks like this one doesn't find anything anymore?
     add_compile_options(-Wno-non-virtual-dtor)
 
     # Flags which are compiler-specific, or only meaningful with a particular compiler
@@ -225,7 +225,7 @@ else()
         add_compile_options(-fcheck-new)
     elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         add_compile_options(-Widiomatic-parentheses -Wparentheses -Wimplicit-int-conversion)
-        # TODO: fix this, instead of silencing
+        # TODO: fix this, instead of silencing it
         add_compile_options(-Wno-shorten-64-to-32)
     else()
         message(WARNING "Assuming that your ${CMAKE_CXX_COMPILER_ID} compiler is GCC-compatible, but this may fail")
@@ -251,7 +251,7 @@ else()
         endif()
     endforeach()
 
-    # Warnings requiring a recent compiler. Do a single test, it's not critical
+    # Warnings requiring a recent compiler. Do a single test; it's not critical
     set(SCUMMTR_MODERN_WARNING_FLAGS "-Wformat=2;-Winit-self;-Wtype-limits;-Wignored-qualifiers") # -Wzero-as-null-pointer-constant for C++11
     check_cxx_compiler_flag("${SCUMMTR_MODERN_WARNING_FLAGS}" COMPILER_SUPPORTS_MODERN_WARNING_FLAGS)
     if(COMPILER_SUPPORTS_MODERN_WARNING_FLAGS)
@@ -266,7 +266,7 @@ else()
     if(MINGW)
         add_definitions(-D__USE_MINGW_ANSI_STDIO)
     elseif(CMAKE_HOST_SYSTEM_NAME MATCHES "OpenBSD")
-        # OpenBSD just does its hardening all by itself. However, we need -Wno-system-headers, there
+        # OpenBSD just does its hardening all by itself. However, we need -Wno-system-headers there
         add_compile_options(-Wno-system-headers)
     elseif(NOT SCUMMTR_COMPILER_IS_DJGPP)
         add_definitions(-D_GLIBCXX_ASSERTIONS)
@@ -276,7 +276,7 @@ else()
             if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
                 # Note: not using add_definitions() here is on purpose. Systems like
                 # Ubuntu need the -U flag before the -D one, but add_definitions() is
-                # too clever, and ends up switching them on some setups... which would
+                # too clever, and ends up swapping them on some setups... which would
                 # disable the feature.
                 add_compile_options(-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2)
             endif()
@@ -326,7 +326,7 @@ if(UNIX)
     install(FILES man/FontXY.1 man/scummfont.1 man/scummrp.1 man/scummtr.1 DESTINATION "${CMAKE_INSTALL_MANDIR}/man1")
     install(FILES COPYING NEWS.md DESTINATION "${CMAKE_INSTALL_DOCDIR}")
 else()
-    # When not on Unix-like systems, prefer CRLF line-endings for better compatibility
+    # When not on Unix-like systems, prefer CRLF line endings for better compatibility
     file(GLOB MAN_TXT_FILES_LIST "man/txt/*.txt")
     foreach(txt_file ${MAN_TXT_FILES_LIST})
         get_filename_component(filename_only "${txt_file}" NAME)
