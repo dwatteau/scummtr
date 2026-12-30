@@ -1,0 +1,45 @@
+name: Check code style with clang-format
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lint-clang-format.yml'
+      - '.clang-format'
+      - 'src/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/lint-clang-format.yml'
+      - '.clang-format'
+      - 'src/**'
+
+permissions:
+  contents: read
+
+env:
+  # Current .clang-format requires v22+, but Ubuntu (currently) is stuck with v21.
+  # We'll install what we need through pipx(1).
+  CLANG_FORMAT_VERSION: '22.*'
+
+jobs:
+  lint:
+    name: Check code style (Ubuntu latest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install clang-format and print its version
+        run: |
+          pipx install "clang-format==${CLANG_FORMAT_VERSION}"
+          clang-format --version
+
+      # This only modifies the temporary checkout of the CI: nothing is pushed.
+      # Style issues only raise a warning for now (add an 'exit 1' to make it fail).
+      - name: Show the changes wanted by clang-format, if any
+        run: |
+          git ls-files -z 'src/*.cpp' 'src/*.hpp' | xargs -0 clang-format -i
+          if ! git diff --color=always --exit-code ; then
+            echo "::warning::Code style issues found!" >&2
+          fi
