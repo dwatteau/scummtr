@@ -133,10 +133,6 @@ IndentPPDirectives: Leave
 # or: clang-format v11 and clang-format v12 may also require this
 #IndentPPDirectives: None
 
-# Keep `{{{ }}}` (Vim) fold markers in first column (modern; clang-format v21+)
-OneLineFormatOffRegex: '^/\* (\{\{\{|\}\}\}) \*/$'
-# fallback: none (may need a `clang-format off` inline comment?)
-
 # Keep line breaks after `template<...>` as is (modern; clang-format v19+)
 BreakTemplateDeclarations: Leave
 # or: may join the `template<...>` line with the next one (fallback)
