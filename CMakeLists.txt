@@ -65,6 +65,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
 
 if(SCUMMTR_COMPILER_IS_DJGPP)
     set(CMAKE_CXX_EXTENSIONS ON) # for mkdir()
+    #set(CMAKE_SYSTEM_PROCESSOR "i586") # XXX: this may be needed?
     set(CMAKE_EXECUTABLE_SUFFIX ".exe")
 endif()
 
