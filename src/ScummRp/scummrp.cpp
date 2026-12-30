@@ -631,6 +631,7 @@ void ScummRp::_listGames()
  * Game definitions
  */
 
+// clang-format off
 const GameDefinition ScummRp::_gameDef[] =
 {
 	{ "maniacv1", "Maniac Mansion (V1)", "00.LFL", "%.2u.LFL", GID_MANIAC,
@@ -685,6 +686,7 @@ const GameDefinition ScummRp::_gameDef[] =
 // 	  8, 0x00, 0x00, FNFMT_GAME_LA0, GTCFMT_16SEP32, BFMT_LONGTAG, 8, GF_NULL },
 	//
 	{ nullptr, nullptr, nullptr, nullptr, GID_NULL, 0, 0, 0, GTCFMT_NULL, BFMT_NULL, 0, GF_NULL } };
+// clang-format on
 
 /*
  *

@@ -27,7 +27,9 @@
 
 #include <clocale>
 
+// clang-format off
 int main(int argc, const char **argv) try
+// clang-format on
 {
 	std::setlocale(LC_CTYPE, "");
 

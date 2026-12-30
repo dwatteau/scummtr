@@ -53,6 +53,7 @@
 #include <string>
 
 static const int PALETTE_SIZE = 4 * 256;
+// clang-format off
 static byte glPalette[PALETTE_SIZE] =
 {
 	0xFF, 0x00, 0xFF, 0, 0xFF, 0xFF, 0x00, 0, 0x00, 0x00, 0x00, 0, 0x00, 0xFF, 0x00, 0,
@@ -127,6 +128,7 @@ static byte glPalette[PALETTE_SIZE] =
 #endif
 	0xFF, 0xBF, 0xFF, 0, 0xFF, 0xDF, 0xFF, 0, 0x00, 0x00, 0x00, 0, 0xDF, 0x00, 0xDF, 0
 };
+// clang-format on
 static byte *glFontBitmap = nullptr;
 static int32 glWidth = 0;
 static int32 glHeight = 0;
@@ -678,7 +680,9 @@ static void loadFont(const char *path)
 	file.close();
 }
 
+// clang-format off
 int main(int argc, char **argv) try
+// clang-format on
 {
 	std::setlocale(LC_CTYPE, "");
 
