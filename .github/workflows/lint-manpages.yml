@@ -12,8 +12,11 @@ on:
       - '.github/workflows/lint-manpages.yml'
       - 'man/*.1'
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  lint:
     name: Run mandoc linter on manpages (Ubuntu latest)
     runs-on: ubuntu-latest
 
