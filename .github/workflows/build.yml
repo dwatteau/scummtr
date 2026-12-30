@@ -39,11 +39,11 @@ jobs:
             buildtype: 'Release'
             gccver: 9
             extraargs: '-DCMAKE_CXX_COMPILER=g++-9'
-          - name: 'Ubuntu 24.04 (newest g++)'
-            os: ubuntu-24.04
+          - name: 'Ubuntu 26.04 (newest g++)'
+            os: ubuntu-26.04
             buildtype: 'Release'
-            gccver: 14
-            extraargs: '-DCMAKE_CXX_COMPILER=g++-14'
+            #gccver: 14
+            #extraargs: '-DCMAKE_CXX_COMPILER=g++-14'
           - name: 'Windows Server 2022 (win32)'
             os: windows-2022
             buildtype: 'RelWithDebInfo'
@@ -62,14 +62,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: 'Install different g++ release (Ubuntu only)'
-        if: startsWith(matrix.os, 'ubuntu')
+      - name: 'Install different g++ release (older Ubuntu only)'
+        if: startsWith(matrix.os, 'ubuntu-22')
         run: |
           sudo apt-get update
           sudo apt-get install -y g++-${{ matrix.gccver }}
 
-      - name: 'Install Debian devscripts (Ubuntu-24.04 only)'
-        if: startsWith(matrix.os, 'ubuntu-24.04')
+      - name: 'Install Debian devscripts (modern Ubuntu only)'
+        if: startsWith(matrix.os, 'ubuntu-26.04')
         run: |
           sudo apt-get install -y --no-install-recommends devscripts
 
@@ -91,7 +91,7 @@ jobs:
 #          VERBOSE: 1
 
       # TODO: Look at https://github.com/microsoft/binskim as well?
-      - name: 'Run hardening-check on main binary (Ubuntu-24.04 only)'
-        if: startsWith(matrix.os, 'ubuntu-24.04')
+      - name: 'Run hardening-check on main binary (modern Ubuntu only)'
+        if: startsWith(matrix.os, 'ubuntu-26.04')
         run: |
           hardening-check ${{github.workspace}}/build/bin/scummtr
