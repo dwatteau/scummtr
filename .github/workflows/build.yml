@@ -52,8 +52,8 @@ jobs:
             os: windows-2025
             buildtype: 'RelWithDebInfo'
             extraargs: '-DCMAKE_GENERATOR_PLATFORM=x64'
-          - name: 'macOS 14 (x86_64-arm64 / newest Xcode)'
-            os: macos-14
+          - name: 'macOS 15 (x86_64-arm64 / newest Xcode)'
+            os: macos-15
             buildtype: 'Release'
             extraargs: '-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"'
 
