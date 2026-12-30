@@ -53,7 +53,9 @@ jobs:
             buildtype: 'RelWithDebInfo'
             extraargs: '-DCMAKE_GENERATOR_PLATFORM=x64'
           - name: 'macOS 15 (x86_64-arm64 / newest Xcode)'
-            os: macos-15
+            # XXX: force (deprecated) '-intel' label, because new arm64 runners hit
+            #      even more resource availability issues on GitHub, at the moment.
+            os: macos-15-intel
             buildtype: 'Release'
             extraargs: '-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"'
 
