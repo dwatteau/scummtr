@@ -500,9 +500,9 @@ bool ScummTr::_readOption(const char *arg, char *pendingParams)
 		case 'v':
 			ScummRp::_infoSlots |= INF_DETAIL;
 			break;
-// 		case 'V':
-// 			ScummRp::_infoSlots |= INF_LISTING;
-// 			break;
+		//case 'V':
+		//	ScummRp::_infoSlots |= INF_LISTING;
+		//	break;
 		case 'g':
 			ScummRp::_options |= ScummRp::OPT_GAME_FILES;
 			ScummRp::_queueParam(pendingParams, c);
@@ -587,15 +587,15 @@ void ScummTr::_usage()
 	std::cout << " -H         " << "use hexadecimal values for escape sequences\n";
 	std::cout << " -I         " << "include SCUMM instruction opcode before each line\n";
 	std::cout << " -l xx      " << "language for -c (V1/V2 games only): en, de, it, fr\n";
-// 	std::cout << " -m         " << "work in memory (whole game files are loaded in RAM)\n";
+	//std::cout << " -m         " << "work in memory (whole game files are loaded in RAM)\n";
 	std::cout << " -n         " << "never output any \"ScummTR note\" comment\n";
-// 	std::cout << " -O         " << "optimize for sequential access (with -i)\n";
+	//std::cout << " -O         " << "optimize for sequential access (with -i)\n";
 	std::cout << " -p path    " << "path to the game (default: current directory)\n";
 	std::cout << " -q         " << "quiet mode\n";
 	std::cout << " -r         " << "raw text (preserve original text encoding)\n";
-// 	std::cout << " -s         " << "slow mode (disable automatic -m or -O)\n";
+	//std::cout << " -s         " << "slow mode (disable automatic -m or -O)\n";
 	std::cout << " -v         " << "verbose mode\n";
-// 	std::cout << " -V         " << "more verbose (lists blocks)\n";
+	//std::cout << " -V         " << "more verbose (lists blocks)\n";
 	std::cout << " -w         " << "use Windows CRLF newline characters\n\n";
 
 	std::cout << "Examples:\n";

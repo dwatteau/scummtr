@@ -97,8 +97,10 @@ typedef int int32;
 #  define _Printf_format_string_
 #endif
 
+// clang-format off
 #define MKTAG2(a,b)     ((uint16)((b) | ((a) << 8)))
 #define MKTAG4(a,b,c,d) ((uint32)((d) | ((c) << 8) | ((b) << 16) | ((a) << 24)))
+// clang-format on
 
 #if __cplusplus < 201103L && !defined(_MSC_VER)
 #  if !defined(nullptr) && !defined(_NATIVE_NULLPTR_SUPPORTED) && !__has_feature(cxx_nullptr) && !(GCC_MIN(4,6) && defined(__GXX_EXPERIMENTAL_CXX0X__) && __GXX_EXPERIMENTAL_CXX0X__)

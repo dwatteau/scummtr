@@ -220,7 +220,7 @@ const char *Text::info() const
 const char *Text::internalCommentHeader() const
 {
 	const char *eol = (_handleCrlfFlag) ? "\r\n" : "\n";
-	const char *encoding = (_rawText) ? "RAW" : "Windows-1252/ISO-8859-1 (\xa1""caf\xe9-pi\xf1""ata Stra\xdf""e!)";
+	const char *encoding = (_rawText) ? "RAW" : "Windows-1252/ISO-8859-1 (\241caf\351-pi\361ata Stra\337e!)";
 
 	return xsprintf(
 	    ";; ScummTR note: every line starting with this prefix is ignored%s"

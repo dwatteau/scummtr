@@ -1,0 +1,175 @@
+# clang-format settings for this project.
+#
+# Reference: <https://clang.llvm.org/docs/ClangFormatStyleOptions.html>
+#
+# Uses clang-format v22+ features by default, but see the fallbacks at the end
+# of this file for compatibility with older releases down to clang-format v11.
+#
+# see also: .editorconfig file (used by several IDEs, but more limited)
+
+# >---------------------------------------------------------------------------<
+
+#
+# PLAIN DEFAULTS
+#
+# Default settings are based on the 'LLVM' style format.
+#
+# What immediately follows just documents the current preferences publicly;
+# as they're part of the 'LLVM' format settings, they don't need to be defined
+# again.  Instead, they serve as up-to-date documentation of the current
+# choices of the project.
+#
+
+# (current content can be dumped with: 'clang-format -style=llvm -dump-config')
+BasedOnStyle: LLVM
+
+# Indentation
+TabWidth: 8
+ConstructorInitializerIndentWidth: 4
+
+# `case` labels are at the same level as `switch`
+IndentCaseLabels: false
+# `char *p`, never `char* p`
+PointerAlignment: Right
+# `template <class T>`, not `template<class T>`
+SpaceAfterTemplateKeyword: true
+# `if (x)` but `foo(x)`
+SpaceBeforeParens: ControlStatements
+# `(int)x` for casts
+SpaceAfterCStyleCast: false
+# `a = b` (leave a space around assignment operators)
+SpaceBeforeAssignmentOperators: true
+# `Foo() : _x(0)`
+SpaceBeforeCtorInitializerColon: true
+# `class A : public B`
+SpaceBeforeInheritanceColon: true
+# `a[i]`
+SpacesInSquareBrackets: false
+# `A<B>`
+SpacesInAngles: false
+# namespaces are never indented
+NamespaceIndentation: None
+
+# `foo()`, `foo(x)`
+# (using the older syntax; 'SpacesInParens' is the clang-format v17+ syntax)
+#SpacesInParens: Never
+SpaceInEmptyParentheses: false
+SpacesInParentheses: false
+
+# >---------------------------------------------------------------------------<
+
+#
+# C++98 SPECIFIC SETTINGS.
+#
+# If we drop the C++98/C++03 requirement at some point, we may reconsider the
+# following settings.
+#
+
+# In C++98, the space in nested templates _IS_ required: `A<B<C> >`
+Standard: c++03
+# { 1, 2 }
+Cpp11BracedListStyle: false
+
+# >---------------------------------------------------------------------------<
+
+#
+# SCUMMTR SPECIFIC STYLE PREFERENCES.
+#
+
+# Break style (using Allman because the original source used it)
+# note: doesn't properly work for initializer lists, like `int foo[] = {`
+BreakBeforeBraces: Allman
+BreakBeforeBinaryOperators: NonAssignment
+BreakConstructorInitializers: AfterColon
+
+# Tabs everywhere (except for constructor initializers)
+IndentWidth: 8
+ContinuationIndentWidth: 8
+UseTab: ForContinuationAndIndentation
+AlignAfterOpenBracket: DontAlign
+IndentCaseBlocks: true
+AccessModifierOffset: -8
+
+# [stuff I'm a bit unsure about:]
+# Never wrap or join lines because of their length
+ColumnLimit: 0
+# Never sort includes ("false" instead of "Never" for clang-format < v13)
+SortIncludes: false
+# Do not reflow comments
+ReflowComments: false
+
+# Keep stuff like `MKTAG4('A','B','C','D')` or `GCC_MIN(4,6)` compact
+WhitespaceSensitiveMacros: [MKTAG2, MKTAG4, GCC_MIN]
+
+# XXX: as long as we use Allman, this doesn't seem really useful?
+# (also: required clang-format version wasn't checked for this one)
+#AllowShortBlocksOnASingleLine: Never
+
+# >---------------------------------------------------------------------------<
+
+#
+# OPTIONS REQUIRING A RECENT clang-format.
+#
+# Everything above should work with clang-format v11.
+#
+# On the other hand, the following options may fail to work if your clang-format
+# is too old.  If you can upgrade it, that's usually better, but here we
+# document some "good-enough" fallbacks if you're stuck with an older release.
+#
+# How to use: REPLACE the 'modern' setting with the 'fallback' one.  Never
+# enable both.
+#
+
+# Keep `{ }` for empty blocks (modern; clang-format v22+)
+SpaceInEmptyBraces: Block
+# or: (fallback)
+#SpaceInEmptyBlock: true
+
+# Keep `#  define` indentation as is (modern; clang-format v22+)
+IndentPPDirectives: Leave
+# or: also indents the nested directives which currently aren't (fallback)
+#IndentPPDirectives: AfterHash
+#PPIndentWidth: 2
+# or: clang-format v11 and clang-format v12 may also require this
+#IndentPPDirectives: None
+
+# Keep line breaks after `template<...>` as is (modern; clang-format v19+)
+BreakTemplateDeclarations: Leave
+# or: may join the `template<...>` line with the next one (fallback)
+#AlwaysBreakTemplateDeclarations: No
+
+# Keep hand-aligned macro bodies (modern; clang-format v18+)
+SkipMacroDefinitionBody: true
+# fallback: none
+
+# Keep empty lines before `public:` (etc.) as is (modern; clang-format v12+)
+EmptyLineBeforeAccessModifier: Leave
+# fallback: none
+
+# >---------------------------------------------------------------------------<
+
+#
+# ALTERNATIVE STYLE CHOICES (currently off).
+#
+
+# Optional, a matter of taste. If the option is already set above, comment out
+# the other one first: clang-format rejects duplicated keys.
+
+# Allow `if (x) foo();` on a single line (existing two-line ifs are kept as is)
+#AllowShortIfStatementsOnASingleLine: true
+
+# Use tabs for indentation only, and spaces for continuation lines
+# (replaces "UseTab: ForContinuationAndIndentation")
+#UseTab: ForIndentation
+
+# Indent continuation lines by 4 columns instead of 8
+# (replaces "ContinuationIndentWidth: 8"; best combined with "UseTab" above)
+#ContinuationIndentWidth: 4
+
+# Never indent preprocessor directives: `#define` instead of `#  define`
+# (replaces "IndentPPDirectives: Leave" or its fallback)
+#IndentPPDirectives: None
+
+# Align the values of consecutive macros
+# (no effect unless "SkipMacroDefinitionBody: true" is commented out)
+#AlignConsecutiveMacros: true

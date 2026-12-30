@@ -539,11 +539,11 @@ void ScummRp::_usage()
 	std::cout << " -L         " << "list supported games\n\n";
 	std::cout << " -d path    " << "path to dumping directory (default: " << ScummRp::_paramDumpingDir << ")\n";
 	std::cout << " -g gameid  " << "select a game (as given by -L)\n";
-// 	std::cout << " -m         " << "work in memory (whole game files are loaded in RAM)\n";
-// 	std::cout << " -O         " << "optimize for sequential access (with -i)\n";
+	//std::cout << " -m         " << "work in memory (whole game files are loaded in RAM)\n";
+	//std::cout << " -O         " << "optimize for sequential access (with -i)\n";
 	std::cout << " -p path    " << "path to the game (default: current directory)\n";
 	std::cout << " -q         " << "quiet mode\n";
-// 	std::cout << " -s         " << "slow mode (disable automatic -m or -O)\n";
+	//std::cout << " -s         " << "slow mode (disable automatic -m or -O)\n";
 	std::cout << " -t tag     " << "only export/import blocks with this tag\n";
 	std::cout << " -v         " << "verbose mode\n";
 	std::cout << " -V         " << "more verbose mode (lists blocks)\n\n";
@@ -631,14 +631,15 @@ void ScummRp::_listGames()
  * Game definitions
  */
 
+// clang-format off
 const GameDefinition ScummRp::_gameDef[] =
 {
 	{ "maniacv1", "Maniac Mansion (V1)", "00.LFL", "%.2u.LFL", GID_MANIAC,
 	  1, 0xFF, 0xFF, GTCFMT_8SEP16, BFMT_SIZEONLY, 4, GF_OLD_BUNDLE },
 	{ "maniacv2", "Maniac Mansion (V2)", "00.LFL", "%.2u.LFL", GID_MANIAC,
 	  2, 0xFF, 0xFF, GTCFMT_8SEP16, BFMT_SIZEONLY, 4, GF_OLD_BUNDLE },
-// 	{ "maniacnes", "Maniac Mansion (NES)", "00.LFL", "%.2u.LFL", GID_MANIAC,
-// 	  1, 0xFF, 0xFF, GTCFMT_8SEP16, BFMT_SIZEONLY, 4, GF_OLD_BUNDLE | GF_NES },
+	//{ "maniacnes", "Maniac Mansion (NES)", "00.LFL", "%.2u.LFL", GID_MANIAC,
+	//  1, 0xFF, 0xFF, GTCFMT_8SEP16, BFMT_SIZEONLY, 4, GF_OLD_BUNDLE | GF_NES },
 	{ "zakv1", "Zak McKracken and the Alien Mindbenders (V1)", "00.LFL", "%.2u.LFL", GID_ZAK,
 	  1, 0xFF, 0xFF, GTCFMT_8SEP16, BFMT_SIZEONLY, 4, GF_OLD_BUNDLE },
 	{ "zakv2", "Zak McKracken and the Alien Mindbenders (V2)", "00.LFL", "%.2u.LFL", GID_ZAK,
@@ -681,10 +682,11 @@ const GameDefinition ScummRp::_gameDef[] =
 	  7, 0x00, 0x00, GTCFMT_16SEP32, BFMT_LONGTAG, 8, GF_NULL },
 	{ "dig", "The Dig", "DIG.LA0", "DIG.LA%u", GID_DIG,
 	  7, 0x00, 0x00, GTCFMT_16SEP32, BFMT_LONGTAG, 8, GF_NULL },
-// 	{ "comi", "The Curse of Monkey Island", "COMI.LA0", "COMI.LA%u", GID_CMI,
-// 	  8, 0x00, 0x00, FNFMT_GAME_LA0, GTCFMT_16SEP32, BFMT_LONGTAG, 8, GF_NULL },
+	//{ "comi", "The Curse of Monkey Island", "COMI.LA0", "COMI.LA%u", GID_CMI,
+	//  8, 0x00, 0x00, FNFMT_GAME_LA0, GTCFMT_16SEP32, BFMT_LONGTAG, 8, GF_NULL },
 	//
 	{ nullptr, nullptr, nullptr, nullptr, GID_NULL, 0, 0, 0, GTCFMT_NULL, BFMT_NULL, 0, GF_NULL } };
+// clang-format on
 
 /*
  *
