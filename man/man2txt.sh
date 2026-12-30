@@ -19,16 +19,17 @@ for manpage in *.1 ; do
 	mandoc -Tascii -I os=ScummTR "$manpage" | sed "s/.$(printf '\b')//g;" > "txt/${manpage%.1}.txt"
 done
 
-if command -v git >/dev/null 2>&1 ; then
-	modified_files=$(git status -s -uno -- ./txt/ | awk '/\.txt$/ { print $2 }')
+if command -v git >/dev/null 2>&1 && git rev-parse --verify HEAD >/dev/null 2>&1 ; then
+	modified_files=$(git diff HEAD --name-only --relative --diff-filter=d -- './txt/*.txt')
 	if [ ! -z "$modified_files" ]; then
-		current_date1=$(LC_ALL=C LC_TIME=C date '+%B %d, %Y')
-		current_date2=$(LC_ALL=C LC_TIME=C date '+%B %e, %Y')
+		# mandoc doesn't pad the day, but '%e' does (and '%-d' isn't in POSIX)
+		current_date=$(LC_ALL=C LC_TIME=C date '+%B %e, %Y' | tr -s ' ')
 		for file in $modified_files ; do
-			if ! grep -qF "$current_date1" -- "$file" &&
-			   ! grep -qF "$current_date2" -- "$file" ; then
+			if ! grep -qF "$current_date" -- "$file" ; then
 				echo "WARNING: Possible missing \$Mdocdate update for: $file" >&2
 			fi
 		done
 	fi
+else
+	echo "WARNING: No Git or no Git repository: skipping the \$Mdocdate check..." >&2
 fi
