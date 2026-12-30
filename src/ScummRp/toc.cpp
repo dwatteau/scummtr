@@ -49,6 +49,9 @@ TableOfContent::~TableOfContent()
 
 TableOfContent &TableOfContent::operator=(const TableOfContent &t)
 {
+	if (t._size < 0 || t._size > 0xFFFF)
+		throw std::logic_error("TableOfContent::operator=: Invalid size");
+
 	_zap();
 
 	_size = t._size;
@@ -266,6 +269,9 @@ void TableOfContent::_load8Sep16(FilePart &file, int size)
 {
 	byte b;
 	uint16 w;
+
+	if (size < 0 || size > 0xFFFF)
+		throw TableOfContent::Error(xsprintf("Invalid TOC size: %i", size));
 
 	_zap();
 	try
