@@ -51,7 +51,13 @@ TableOfContent &TableOfContent::operator=(const TableOfContent &t)
 {
 	_zap();
 
-	_size = t._size;
+	// note: using an intermediary variable here helps some GCC releases
+	// to avoid a -Walloc-size-larger-than false positive, with LTO.
+	const int size = t._size;
+	if (size < 0 || size > 0xFFFF)
+		throw std::logic_error("TableOfContent::operator=: Invalid size");
+
+	_size = size;
 	_toc = new TocElement[_size];
 	for (int i = 0; i < _size; ++i)
 	{
@@ -266,6 +272,9 @@ void TableOfContent::_load8Sep16(FilePart &file, int size)
 {
 	byte b;
 	uint16 w;
+
+	if (size < 0 || size > 0xFFFF)
+		throw TableOfContent::Error(xsprintf("Invalid TOC size: %i", size));
 
 	_zap();
 	try
