@@ -49,12 +49,15 @@ TableOfContent::~TableOfContent()
 
 TableOfContent &TableOfContent::operator=(const TableOfContent &t)
 {
-	if (t._size < 0 || t._size > 0xFFFF)
-		throw std::logic_error("TableOfContent::operator=: Invalid size");
-
 	_zap();
 
-	_size = t._size;
+	// note: using an intermediary variable here helps some GCC releases
+	// to avoid a -Walloc-size-larger-than false positive, with LTO.
+	const int size = t._size;
+	if (size < 0 || size > 0xFFFF)
+		throw std::logic_error("TableOfContent::operator=: Invalid size");
+
+	_size = size;
 	_toc = new TocElement[_size];
 	for (int i = 0; i < _size; ++i)
 	{
